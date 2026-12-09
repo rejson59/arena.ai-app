@@ -33,13 +33,24 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install SDK components
+      # ubuntu-latest images ship with the Android SDK preinstalled. Using the
+      # third-party setup action adds an unnecessary (and fragile) dependency.
+      - name: Prepare Android SDK
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools" > /dev/null
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "ANDROID_HOME=$ANDROID_HOME  ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT  SDK=$SDK"
+          SM="$(command -v sdkmanager || true)"
+          if [ -z "$SM" ]; then
+            for candidate in "$SDK/cmdline-tools/latest/bin/sdkmanager" "$SDK/cmdline-tools/bin/sdkmanager" "$SDK/tools/bin/sdkmanager"; do
+              if [ -x "$candidate" ]; then SM="$candidate"; break; fi
+            done
+          fi
+          echo "sdkmanager=$SM"
+          if [ -n "$SM" ]; then
+            yes | "$SM" --licenses > /dev/null 2>&1 || true
+            "$SM" --install "platforms;android-35" "build-tools;35.0.0" "platform-tools" > /dev/null 2>&1 || true
+          fi
+          ls -1 "$SDK/platforms" 2>/dev/null || true
 
       - name: Gradle
         uses: gradle/actions/setup-gradle@v4
