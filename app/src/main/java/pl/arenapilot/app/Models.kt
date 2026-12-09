@@ -149,6 +149,37 @@ object Settings {
     fun muteFor(c: Context, minutes: Int) =
         prefs(c).edit().putLong("mute_until", System.currentTimeMillis() + minutes * 60_000L).apply()
     fun unmute(c: Context) = prefs(c).edit().putLong("mute_until", 0L).apply()
+
+    fun autoUpdate(c: Context) = prefs(c).getBoolean("auto_update", true)
+    fun setAutoUpdate(c: Context, v: Boolean) = prefs(c).edit().putBoolean("auto_update", v).apply()
+
+    fun autoDownload(c: Context) = prefs(c).getBoolean("auto_download", true)
+    fun setAutoDownload(c: Context, v: Boolean) = prefs(c).edit().putBoolean("auto_download", v).apply()
+
+    fun wifiOnlyUpdates(c: Context) = prefs(c).getBoolean("wifi_only_updates", true)
+    fun setWifiOnlyUpdates(c: Context, v: Boolean) {
+        prefs(c).edit().putBoolean("wifi_only_updates", v).apply()
+        ArenaPilotApp.scheduleUpdateChecks(c)
+    }
+
+    fun lastUpdateCheck(c: Context) = prefs(c).getLong("last_update_check", 0L)
+    fun setLastUpdateCheck(c: Context, v: Long) =
+        prefs(c).edit().putLong("last_update_check", v).apply()
+
+    fun telemetryEnabled(c: Context) = prefs(c).getBoolean("telemetry_enabled", false)
+    fun setTelemetryEnabled(c: Context, v: Boolean) =
+        prefs(c).edit().putBoolean("telemetry_enabled", v).apply()
+
+    fun telemetryEndpoint(c: Context) = prefs(c).getString("telemetry_endpoint", "") ?: ""
+    fun setTelemetryEndpoint(c: Context, v: String) =
+        prefs(c).edit().putString("telemetry_endpoint", v.trim()).apply()
+
+    fun telemetryKey(c: Context) = prefs(c).getString("telemetry_key", "") ?: ""
+    fun setTelemetryKey(c: Context, v: String) =
+        prefs(c).edit().putString("telemetry_key", v.trim()).apply()
+
+    fun themeDark(c: Context) = prefs(c).getBoolean("theme_dark", false)
+    fun setThemeDark(c: Context, v: Boolean) = prefs(c).edit().putBoolean("theme_dark", v).apply()
 }
 
 private val SECRET_PATTERNS = listOf(
@@ -168,6 +199,8 @@ fun redact(text: String): String {
 class EventStore(private val context: Context) {
     private val file = File(context.filesDir, "events.json")
     private val lock = Any()
+
+    fun context(): Context = context.applicationContext
 
     fun load(): Pair<List<AgentSession>, List<AgentEvent>> = synchronized(lock) {
         if (!file.exists()) return emptyList<AgentSession>() to emptyList<AgentEvent>()
@@ -251,6 +284,9 @@ object AppRepository {
 
     fun log(message: String) {
         _diagnostics.value = _diagnostics.value.copy(lastMessage = redact(message).take(200))
+        runCatching {
+            store?.let { Telemetry.record(it.context(), "APP", "INFO", message) }
+        }
     }
 
     fun ingest(json: String) {

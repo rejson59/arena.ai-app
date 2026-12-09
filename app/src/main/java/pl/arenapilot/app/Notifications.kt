@@ -32,8 +32,10 @@ object Notifications {
     const val CHANNEL_ATTENTION = "arena_attention"
     const val CHANNEL_ERRORS = "arena_errors"
     const val CHANNEL_DIGEST = "arena_digest"
+    const val CHANNEL_UPDATES = "arena_updates"
 
     const val ID_SUMMARY = 1001
+    const val ID_UPDATE = 4500
     const val ID_SESSION_BASE = 2000
     const val ID_ALERT_BASE = 4000
     const val GROUP = "arena_pilot_sessions"
@@ -88,7 +90,12 @@ object Notifications {
                 CHANNEL_DIGEST,
                 context.getString(R.string.channel_digest),
                 NotificationManager.IMPORTANCE_LOW
-            ).apply { description = context.getString(R.string.channel_digest_desc) }
+            ).apply { description = context.getString(R.string.channel_digest_desc) },
+            NotificationChannel(
+                CHANNEL_UPDATES,
+                context.getString(R.string.channel_updates),
+                NotificationManager.IMPORTANCE_DEFAULT
+            ).apply { description = context.getString(R.string.channel_updates_desc) }
         )
         manager.createNotificationChannels(channels)
     }
@@ -333,6 +340,36 @@ object Notifications {
         safeNotify(context, ID_ALERT_BASE + 92, notification)
     }
 
+    fun showUpdateAvailable(context: Context, info: UpdateInfo) {
+        val installIntent = PendingIntent.getBroadcast(
+            context,
+            77,
+            Intent(context, InstallReceiver::class.java),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+        val notification = NotificationCompat.Builder(context, CHANNEL_UPDATES)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(
+                T.s("Aktualizacja ${info.version} dostępna", "Update ${info.version} available")
+            )
+            .setContentText(
+                T.s(
+                    "Pobrana automatycznie · dotknij, aby zainstalować",
+                    "Downloaded automatically · tap to install"
+                )
+            )
+            .setContentIntent(openAppIntent(context))
+            .addAction(
+                R.drawable.ic_notification,
+                T.s("Zainstaluj", "Install"),
+                installIntent
+            )
+            .setAutoCancel(true)
+            .setColor(ContextCompat.getColor(context, R.color.accent))
+            .build()
+        safeNotify(context, ID_UPDATE, notification)
+    }
+
     fun cancelLive(context: Context) {
         val manager = NotificationManagerCompat.from(context)
         for (index in 0 until 5) manager.cancel(ID_SESSION_BASE + index)
@@ -423,6 +460,21 @@ class BootReceiver : BroadcastReceiver() {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED) return
         AppRepository.init(context)
         ArenaPilotApp.scheduleStallChecks(context)
+        ArenaPilotApp.scheduleUpdateChecks(context)
         if (Settings.isMonitoring(context)) Notifications.showResumeAfterBoot(context)
+    }
+}
+
+/** Notification action: launch the system installer, or open the app if nothing is downloaded yet. */
+class InstallReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val file = Updater.readyFile(context)
+        if (file != null) {
+            Updater.install(context, file)
+        } else {
+            val open = Intent(context, MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            runCatching { context.startActivity(open) }
+        }
     }
 }

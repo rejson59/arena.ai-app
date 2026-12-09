@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="surface">#FF0E1220</color>
-    <color name="ic_launcher_background">#FF2B3A67</color>
-    <color name="accent">#FF7C9CFF</color>
+    <!-- Palette derived from Arena's official rebrand artwork. -->
+    <color name="paper">#FFF5F0DC</color>
+    <color name="paper_surface">#FFFBF7E9</color>
+    <color name="leather">#FF262622</color>
+    <color name="leather_surface">#FF33322A</color>
+    <color name="ink">#FF262622</color>
+    <color name="surface">@color/paper</color>
+    <color name="ic_launcher_background">#FF262622</color>
+    <color name="accent">#FF288CF0</color>
+    <color name="brand_yellow">#FFF0B400</color>
+    <color name="brand_red">#FFF0503C</color>
+    <color name="brand_blue">#FF288CF0</color>
+    <color name="brand_green">#FF3CB43C</color>
+    <color name="brand_teal">#FF28B4B4</color>
 </resources>

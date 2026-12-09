@@ -9,6 +9,8 @@
     <string name="channel_errors_desc">Błędy, zastoje, koniec salda</string>
     <string name="channel_digest">Podsumowania</string>
     <string name="channel_digest_desc">Raporty i podsumowania sesji</string>
+    <string name="channel_updates">Aktualizacje aplikacji</string>
+    <string name="channel_updates_desc">Nowe wersje Arena Pilot gotowe do instalacji</string>
     <string name="notif_reply_label">Odpowiedz agentowi</string>
     <string name="notif_action_open">Otwórz</string>
     <string name="notif_action_mute">Wycisz 30 min</string>

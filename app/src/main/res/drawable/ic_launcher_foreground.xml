@@ -1,13 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Arena Pilot "Pillar" mark. Inspired by the measurement lines and pedestal
+  motif of Arena's visual language, but an original mark for this companion app
+  (it deliberately does not reproduce the Arena logo).
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- gold highlight -->
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M54,29 L77,77 L54,65 L31,77 Z" />
+        android:fillColor="#FFF0B400"
+        android:pathData="M48,27 H60 V31 H48 Z" />
+    <!-- capital -->
     <path
-        android:fillColor="#B3FFFFFF"
-        android:pathData="M54,44 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
+        android:fillColor="#FFF3E9CF"
+        android:pathData="M32,34 H76 V41 H32 Z" />
+    <!-- shaft -->
+    <path
+        android:fillColor="#FFF3E9CF"
+        android:pathData="M42,41 H66 V70 H42 Z" />
+    <!-- thin measurement lines -->
+    <path
+        android:fillColor="#802A2722"
+        android:pathData="M46,48 H62 V49.5 H46 Z" />
+    <path
+        android:fillColor="#802A2722"
+        android:pathData="M46,55 H62 V56.5 H46 Z" />
+    <path
+        android:fillColor="#802A2722"
+        android:pathData="M46,62 H62 V63.5 H46 Z" />
+    <!-- base / pedestal -->
+    <path
+        android:fillColor="#FFF3E9CF"
+        android:pathData="M28,70 H80 V78 H28 Z" />
+    <!-- side rails -->
+    <path
+        android:fillColor="#FF28B4B4"
+        android:pathData="M24,32 H26 V80 H24 Z" />
+    <path
+        android:fillColor="#FF288CF0"
+        android:pathData="M82,32 H84 V80 H82 Z" />
 </vector>

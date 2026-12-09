@@ -170,6 +170,28 @@ To jedyne miejsce, w którym poprosiłeś o pełną delegację. Wybieram niezawo
 
 ---
 
+## 7b. Rozszerzenia dodane po zamknięciu discovery (v0.2.0)
+
+| Obszar | Co dodano | Uzasadnienie |
+| --- | --- | --- |
+| **Samoupdate (U1–U6)** | Sprawdzanie GitHub Releases przy starcie i co 12 h, pobieranie w tle (Wi-Fi domyślnie), weryfikacja czy plik jest poprawnym APK (`ZipFile`: `AndroidManifest.xml` + `classes.dex`), powiadomienie z akcją `Zainstaluj`, `FileProvider` + `REQUEST_INSTALL_PACKAGES`, ekran aktualizacji i baner na Start, przełączniki auto-check / auto-download / Wi-Fi | „Żebym po jednym zainstalowaniu nie musiał pobierać od nowa" |
+| **Stały klucz podpisu** | `app/signing/arena-pilot-update.p12` (PKCS#12, algorytmy zgodne z Javą) używany przez `debug` i `release`; wersjonowany APK w Releasie | Bez identycznego certyfikatu Android odrzuca aktualizację komunikatem „App not installed" |
+| **Tożsamość wizualna (V1–V5)** | Motyw Paper / Leather z palety rebrandingu Areny 2026, akademicki serif na nagłówkach, mono na danych, cienkie linie pomiaru, 5 kolorów marki jako statusy, oryginalna ikona „Pillar", przełącznik motywu | Dopasowanie do stylu arena.ai bez kopiowania logo |
+| **Diagnostyka (D1–D5)** | Lokalny bufor 500 zredagowanych wpisów, eksport/udostępnianie/czyszczenie, **opt-in** wysyłka do Supabase (insert-only RLS), gotowa migracja SQL, jawny słownik danych w UI | Umożliwia mi znajdowanie błędów i ulepszanie kodu bez dostępu do telefonu |
+| **Czego celowo NIE ma** | Żadnego zdalnego sterowania, usługi dostępności, kanału poleceń ani wykonywania kodu z zewnątrz; telemetria domyślnie wyłączona | Bezpieczeństwo urządzenia i prywatność promptów |
+
+Szczegóły diagnostyki: [`DIAGNOSTYKA.md`](./DIAGNOSTYKA.md).
+
+**Ograniczenie platformy:** Android zawsze wymaga jednego potwierdzenia w systemowym
+instalatorze dla aplikacji z nieznanego źródła. W pełni cicha instalacja wymagałaby
+uprawnień device-owner/root i nie jest implementowana.
+
+**Blokada zewnętrzna (2026-12-09):** konto Supabase ma zajęty limit 2 darmowych
+projektów, więc dedykowany projekt diagnostyczny nie powstał. Migracja jest gotowa
+do zastosowania w istniejącym projekcie po wyborze użytkownika.
+
+---
+
 ## 8. Źródła
 
 - [1] Arena Team, *Empowering Users to Get More Done With Agent Mode* — https://arena.ai/blog/agent-mode

@@ -12,20 +12,40 @@ android {
         applicationId = "pl.arenapilot.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
         vectorDrawables { useSupportLibrary = true }
+        buildConfigField("String", "UPDATE_REPO", "\"rejson59/arena.ai-app\"")
+    }
+
+    /*
+     * A stable signing identity is REQUIRED for in-app updates: Android only
+     * accepts an update signed with the same certificate as the installed app.
+     * The CI-generated debug key changes on every runner, so both debug and
+     * release builds use this dedicated update key instead.
+     *
+     * This key signs ONLY this sideloaded app's APKs. It grants no access to any
+     * service. The updater only ever downloads from this repository's releases.
+     */
+    signingConfigs {
+        create("update") {
+            storeFile = file("signing/arena-pilot-update.p12")
+            storeType = "pkcs12"
+            storePassword = "arenapilot-update-2026"
+            keyAlias = "arenapilot"
+            keyPassword = "arenapilot-update-2026"
+        }
     }
 
     buildTypes {
         debug {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("update")
         }
         release {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Convenience: a sideloadable release APK without a separate release keystore.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("update")
         }
     }
 
@@ -34,7 +54,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
 
     packaging {
         resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
