@@ -1,0 +1,23 @@
+# Gradle / Android
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+.cxx/
+captures/
+.externalNativeBuild
+
+# Signing (keep release keys out of git)
+*.keystore
+*.jks
+keystore.properties
+
+# OS / editors
+.DS_Store
+*.swp
+
+# Generated APKs are CI artifacts, not source
+*.apk
+*.aab

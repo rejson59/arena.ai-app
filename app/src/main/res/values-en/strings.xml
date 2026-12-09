@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Arena Pilot</string>
+    <string name="channel_live">Active sessions</string>
+    <string name="channel_live_desc">Persistent agent status</string>
+    <string name="channel_attention">Needs attention</string>
+    <string name="channel_attention_desc">Agent questions and events needing a reply</string>
+    <string name="channel_errors">Errors and limits</string>
+    <string name="channel_errors_desc">Errors, stalls, exhausted credits</string>
+    <string name="channel_digest">Digests</string>
+    <string name="channel_digest_desc">Session reports and summaries</string>
+    <string name="notif_reply_label">Reply to agent</string>
+    <string name="notif_action_open">Open</string>
+    <string name="notif_action_mute">Mute 30 min</string>
+    <string name="notif_action_review">Mark for review</string>
+    <string name="notif_group">Agent sessions</string>
+</resources>
