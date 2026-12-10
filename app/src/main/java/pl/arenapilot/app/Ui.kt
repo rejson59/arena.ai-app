@@ -1061,8 +1061,8 @@ private fun DiagnosticsCard() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var enabled by remember { mutableStateOf(Settings.telemetryEnabled(context)) }
-    var endpoint by remember { mutableStateOf(Settings.telemetryEndpoint(context)) }
-    var key by remember { mutableStateOf(Settings.telemetryKey(context)) }
+    var endpoint by remember { mutableStateOf(Telemetry.effectiveEndpoint(context)) }
+    var key by remember { mutableStateOf(Telemetry.effectiveKey(context)) }
     var showDictionary by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf("") }
     val count = Telemetry.count(context)

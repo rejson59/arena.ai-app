@@ -41,10 +41,12 @@ ciasteczka, tokeny sesji, adresy e-mail, schowek, kontakty, lokalizacja, histori
 3. W aplikacji: `Ustawienia → Diagnostyka → Automatyczne raporty` → wklej oba pola.
 4. Opcjonalnie `Wyślij / udostępnij`, żeby sprawdzić połączenie od razu.
 
-> **Stan na 2026-12-09:** konto ma zajęty limit 2 darmowych projektów Supabase
-> (`rejson-widgets`, `FreshBlox`), więc dedykowany projekt nie został utworzony.
-> Migracja jest gotowa do zastosowania w dowolnym z istniejących projektów
-> (tabela ma własną, odizolowaną nazwę `arena_pilot_diagnostics`) albo po zwolnieniu limitu.
+> **Stan na 2026-12-09 (po decyzji użytkownika):** konto miało zajęty limit 2 darmowych
+> projektów, więc wybrano istniejący projekt **`rejson-widgets`** (`hzbqzfimtroixnldzjeq`,
+> `eu-central-1`). Zastosowano dwie migracje: utworzenie tabeli z RLS oraz zacieśnienie
+> grantów (`anon` ma wyłącznie `INSERT`). Endpoint i klucz publishable są wbudowane w APK
+> jako wartości domyślne — użytkownik nadal musi sam włączyć przełącznik.
+> Klucz `service_role` nie jest i nigdy nie będzie używany w aplikacji.
 
 ## Dlaczego nie „kontrola wszystkiego"
 

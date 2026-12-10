@@ -70,8 +70,10 @@ See [`docs/DIAGNOSTYKA.md`](docs/DIAGNOSTYKA.md) for the full data dictionary.
   share it, or clear it from Settings → Diagnostics.
 - Automatic upload is **off by default**. When you enable it and provide a Supabase project
   URL + publishable key, redacted reports are appended to an insert-only table (RLS).
-- Apply [`supabase/migrations/0001_arena_pilot_diagnostics.sql`](supabase/migrations/0001_arena_pilot_diagnostics.sql)
-  to enable the endpoint.
+- Connected to the existing **`rejson-widgets`** Supabase project (`eu-central-1`),
+  table `arena_pilot_diagnostics`. Migrations applied: insert-only for the publishable
+  key, SELECT reserved for the owner, extra grants revoked from `anon`.
+  The project URL and public key are pre-filled in the APK — flipping the switch is enough.
 - **Never collected:** prompt text, WebView page content, files, cookies, tokens, e-mails,
   clipboard, contacts, location.
 - **No remote control.** The app has no remote-command, accessibility-service or remote-code

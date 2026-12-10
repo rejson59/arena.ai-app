@@ -186,9 +186,12 @@ Szczegóły diagnostyki: [`DIAGNOSTYKA.md`](./DIAGNOSTYKA.md).
 instalatorze dla aplikacji z nieznanego źródła. W pełni cicha instalacja wymagałaby
 uprawnień device-owner/root i nie jest implementowana.
 
-**Blokada zewnętrzna (2026-12-09):** konto Supabase ma zajęty limit 2 darmowych
-projektów, więc dedykowany projekt diagnostyczny nie powstał. Migracja jest gotowa
-do zastosowania w istniejącym projekcie po wyborze użytkownika.
+**Infrastruktura (2026-12-09):** limit 2 darmowych projektów Supabase był zajęty,
+więcej użytkownik wybrał istniejący projekt `rejson-widgets`. Zastosowano migrację
+`arena_pilot_diagnostics` + `arena_pilot_diagnostics_harden_anon`: tabela z RLS
+(`anon` = tylko INSERT, odczyt dla właściciela), z dodatkowo cofniętymi grantami.
+Endpoint i klucz publishable wbudowane w APK jako domyślne; raporty nadal domyślnie
+wyłączone. Szczegóły w [`DIAGNOSTYKA.md`](./DIAGNOSTYKA.md).
 
 ---
 

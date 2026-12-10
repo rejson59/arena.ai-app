@@ -12,10 +12,26 @@ android {
         applicationId = "pl.arenapilot.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.2.1"
         vectorDrawables { useSupportLibrary = true }
         buildConfigField("String", "UPDATE_REPO", "\"rejson59/arena.ai-app\"")
+        /*
+         * Supabase project URL and PUBLISHABLE (anon) key. These are public
+         * client credentials by design — the table is insert-only via RLS,
+         * so embedding them in an APK grants no read access. Reporting stays
+         * OFF until the user explicitly enables it in Settings.
+         */
+        buildConfigField(
+            "String",
+            "TELEMETRY_ENDPOINT",
+            "\"https://hzbqzfimtroixnldzjeq.supabase.co\""
+        )
+        buildConfigField(
+            "String",
+            "TELEMETRY_KEY",
+            "\"sb_publishable_PeNxhJkouoKnAyFFmqXDdg_XbS_XtcX\""
+        )
     }
 
     /*

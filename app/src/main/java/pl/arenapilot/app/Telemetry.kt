@@ -117,8 +117,17 @@ object Telemetry {
         }
     }
 
+    /** User-supplied values win; otherwise fall back to the build-time defaults. */
+    fun effectiveEndpoint(context: Context): String =
+        Settings.telemetryEndpoint(context).ifBlank { BuildConfig.TELEMETRY_ENDPOINT }
+
+    fun effectiveKey(context: Context): String =
+        Settings.telemetryKey(context).ifBlank { BuildConfig.TELEMETRY_KEY }
+
     fun isConfigured(context: Context): Boolean =
-        Settings.telemetryEnabled(context) && Settings.telemetryEndpoint(context).isNotBlank()
+        Settings.telemetryEnabled(context) &&
+            effectiveEndpoint(context).isNotBlank() &&
+            effectiveKey(context).isNotBlank()
 
     /** Uploads the buffered reports to a Supabase REST table. Never throws to callers. */
     suspend fun upload(context: Context): Result<Int> = withContext(Dispatchers.IO) {
@@ -128,8 +137,8 @@ object Telemetry {
         val snapshot = entries(context)
         if (snapshot.isEmpty()) return@withContext Result.success(0)
 
-        val endpoint = Settings.telemetryEndpoint(context).trim().trimEnd('/')
-        val key = Settings.telemetryKey(context)
+        val endpoint = effectiveEndpoint(context).trim().trimEnd('/')
+        val key = effectiveKey(context)
         val url = "$endpoint/rest/v1/arena_pilot_diagnostics"
         var connection: HttpURLConnection? = null
         try {

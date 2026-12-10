@@ -45,5 +45,15 @@ create policy "owner read diagnostics"
 -- Keep the table small: retention is handled by a periodic cleanup if desired.
 -- delete from public.arena_pilot_diagnostics where created_at < now() - interval '30 days';
 
+-- Defence in depth: Supabase grants broad default privileges on public tables.
+-- Even if a policy is changed later, the publishable key must never read reports.
+revoke select, update, delete, truncate, references, trigger
+    on public.arena_pilot_diagnostics from anon;
+grant insert on public.arena_pilot_diagnostics to anon;
+
+revoke select, update, delete, truncate, references, trigger
+    on public.arena_pilot_diagnostics from authenticated;
+grant select on public.arena_pilot_diagnostics to authenticated;
+
 comment on table public.arena_pilot_diagnostics is
     'Arena Pilot opt-in, redacted technical diagnostics. No prompts, page content or tokens.';
